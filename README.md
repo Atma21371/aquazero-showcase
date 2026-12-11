@@ -11,7 +11,7 @@ We start with software. AquaZero is a **live digital twin of a liquid-cooled AI 
 
 > Every number in the demo is a simulated estimate from a simplified physics model, not measurements from a real facility. If the app has been idle, it may take a moment to wake up.
 
-![AquaZero live operations console](screenshots/01-live-operations-nominal.jpg)
+![AquaZero live operations console](01-live-operations-nominal.jpg)
 
 | 16 | 99 | ≤ 10⁻⁶ kW | ₹0 |
 |:---:|:---:|:---:|:---:|
@@ -45,20 +45,20 @@ We start with software. AquaZero is a **live digital twin of a liquid-cooled AI 
 ### ⚡ Live operations console
 A real-time view of a 4-rack, 16-node AI hall. KPIs, a rack thermal map and the cooling plant all come from one coherent sensor readout per tick, so the numbers always agree with each other. Hover or tab onto any node for its temperature, allocated coolant flow and power.
 
-![Rack thermal map with node tooltip](screenshots/05-rack-map-node-tooltip.jpg)
+![Rack thermal map with node tooltip](05-rack-map-node-tooltip.jpg)
 
 ### 🔥 Stress-testing the hall: AI training spikes and equipment faults
 One click jumps GPU load from 40% to 95%. Temperatures climb with real thermal inertia, warnings fire at 75 °C, and a pump fault drives the hall critical, with trend-based thermal-runaway alerts and plain-language remediation hints.
 
 <p>
-  <img src="screenshots/02-ai-training-spike-warning.jpg" width="49%" alt="AI training spike raising a rack warning">
-  <img src="screenshots/03-pump-fault-critical.jpg" width="49%" alt="Pump fault driving every rack critical">
+  <img src="02-ai-training-spike-warning.jpg" width="49%" alt="AI training spike raising a rack warning">
+  <img src="03-pump-fault-critical.jpg" width="49%" alt="Pump fault driving every rack critical">
 </p>
 
 ### 🧊 Auto-cooling that spends only the energy it needs
 A damped controller with a deadband and slew-rate limits ramps the pump and dry-cooler fan smoothly, settles the hall below its warning limit, and avoids running fans flat out.
 
-![Auto-cooling recovering from a training spike](screenshots/04-auto-cooling-recovery.jpg)
+![Auto-cooling recovering from a training spike](04-auto-cooling-recovery.jpg)
 
 ### ♨️ Heat for the community, electricity from what's left
 Warm coolant is routed first to an **external heat demand**, representing the neighbouring homes, greenhouses or district-heating loop. The heat delivered is capped by what the community actually needs, and the model knows the water can't be cooled below the outside air. Leftover heat can drive an **ORC generator** whose efficiency is honestly capped at half the theoretical Carnot limit, so it never promises more electricity than physics allows.
@@ -66,12 +66,12 @@ Warm coolant is routed first to an **external heat demand**, representing the ne
 ### 💧 Water and energy accounting with no greenwashing
 Every kWh is integrated exactly, and the twin reports a Modelled PUE, an energy-reuse metric (ERE) that credits only heat actually delivered, and four-part water accounting: evaporative baseline, closed-loop use, water avoided, and the impacts the model deliberately leaves out. It never makes a blanket "zero-water" claim.
 
-![Cumulative energy, water accounting and model boundaries](screenshots/07-energy-water-and-model-boundaries.jpg)
+![Cumulative energy, water accounting and model boundaries](07-energy-water-and-model-boundaries.jpg)
 
 ### 🧮 Physics you can audit
 A live calculation sheet substitutes current values into every equation: server and coolant-loop energy balances, coolant transport, the reuse floor, the Carnot clamp, ORC auxiliary power, dry-cooler scaling and the facility's electrical balance. Each one visibly adds up.
 
-![Live calculation sheet](screenshots/06-live-calculation-sheet.jpg)
+![Live calculation sheet](06-live-calculation-sheet.jpg)
 
 ### What the simulated demo hall shows
 
